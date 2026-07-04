@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferhat Ak — Software Developer &amp; Business Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAFAF9;
+    --ink: #1A1C20;
+    --ink-soft: #52565E;
+    --accent: #3D5A80;
+    --line: #DCDFE3;
+    --cell: #F1F2F0;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  .grid-watermark{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.35;
+    mask-image: radial-gradient(circle at 50% 20%, black 0%, transparent 65%);
+  }
+
+  header, main, footer{ position: relative; z-index: 1; }
+
+  .cell-tag{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  header{
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8vh 8vw 6vh;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .coord{
+    display:flex;
+    gap: 10px;
+    align-items:center;
+    margin-bottom: 28px;
+  }
+  .coord .dot{
+    width:7px; height:7px; border-radius:1px;
+    background: var(--accent);
+    display:inline-block;
+  }
+
+  h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 5.4rem);
+    line-height: 1.02;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span{ color: var(--accent); }
+
+  .role-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .role-pill{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--cell);
+    color: var(--ink-soft);
+  }
+
+  .tagline{
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    color: var(--ink-soft);
+    max-width: 620px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .tagline strong{
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  section{
+    padding: 10vh 8vw;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .section-head .cell-tag{ min-width: 60px; }
+
+  .section-head h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 60px;
+  }
+
+  .about-grid p{
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  .about-grid p strong{ color: var(--ink); font-weight: 500; }
+
+  .fact-table{
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    align-self: start;
+  }
+
+  .fact-row{
+    display:grid;
+    grid-template-columns: 100px 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .fact-row:last-child{ border-bottom: none; }
+
+  .fact-row div{
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .fact-row .k{
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--ink-soft);
+    background: var(--cell);
+    border-right: 1px solid var(--line);
+  }
+
+  .fact-row .v{ color: var(--ink); }
+
+  footer{
+    padding: 10vh 8vw 8vh;
+    display:flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  footer h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin: 0;
+    max-width: 600px;
+  }
+
+  .contact-links{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .contact-links a{
+    text-decoration:none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    padding: 12px 18px;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .contact-links a:hover{
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .fine-print{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 720px){
+    .about-grid{ grid-template-columns: 1fr; }
+    header{ padding: 12vh 6vw 6vh; }
+    section, footer{ padding: 8vh 6vw; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-watermark" aria-hidden="true"></div>
+
+<header>
+  <div class="coord"><span class="dot"></span><span class="cell-tag">A1 · profile</span></div>
+  <h1>Ferhat <span>Ak.</span></h1>
+  <div class="role-row">
+    <span class="role-pill">Software Developer</span>
+    <span class="role-pill">Business Intelligence</span>
+  </div>
+  <p class="tagline"><strong>Ambitious developer at your service.</strong> Building software and turning data into decisions — with equal comfort in the codebase and the dashboard.</p>
+</header>
+
+<section id="about">
+  <div class="section-head">
+    <span class="cell-tag">B2</span>
+    <h2>About</h2>
+  </div>
+  <div class="about-grid">
+    <p>
+      I'm <strong>Ferhat</strong>, a software developer working at the intersection of <strong>engineering and business intelligence</strong>. I like building things that work cleanly under the hood and reporting that actually helps people decide something.
+    </p>
+    <div class="fact-table">
+      <div class="fact-row"><div class="k">role</div><div class="v">Software Dev / BI</div></div>
+      <div class="fact-row"><div class="k">github</div><div class="v">Ferhat4</div></div>
+      <div class="fact-row"><div class="k">status</div><div class="v">Open to work</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="cell-tag">C3 · contact</div>
+  <h2>Let's build something worth measuring.</h2>
+  <div class="contact-links">
+    <a href="mailto:ferhat.ak1901@gmail.com">ferhat.ak1901@gmail.com</a>
+    <a href="https://github.com/Ferhat4" target="_blank" rel="noopener">github.com/Ferhat4</a>
+  </div>
+  <div class="fine-print">© 2026 Ferhat Ak</div>
+</footer>
+
+</body>
+</html>
